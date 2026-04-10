@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Omis Porzellansammlung – Ein geführter Rundgang</title>
+<style>
+  :root {
+    --bg: #f6f1e7;
+    --paper: #fffdf8;
+    --ink: #2b2420;
+    --accent: #8a3324;
+    --accent-light: #b25139;
+    --muted: #6e625a;
+    --gold: #b48a3c;
+    --border: #ddd3bf;
+    --shadow: 0 2px 14px rgba(60,40,20,0.08);
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+    line-height: 1.55;
+  }
+  header.hero {
+    background: linear-gradient(180deg, #2c2018 0%, #3a291e 100%);
+    color: #f4ead5;
+    padding: 60px 24px 48px;
+    text-align: center;
+    border-bottom: 4px solid var(--gold);
+  }
+  header.hero h1 {
+    font-size: 2.6em;
+    margin: 0 0 8px;
+    letter-spacing: 0.5px;
+    font-variant: small-caps;
+  }
+  header.hero .sub {
+    font-style: italic;
+    color: #d9c79a;
+    font-size: 1.15em;
+    max-width: 720px;
+    margin: 10px auto 0;
+  }
+  .container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 32px 24px 80px;
+  }
+  .intro {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--gold);
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    box-shadow: var(--shadow);
+  }
+  .intro p { margin: 0 0 10px; }
+  .intro p:last-child { margin-bottom: 0; }
+  nav.toc {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    padding: 18px 22px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow);
+  }
+  nav.toc h2 {
+    margin: 0 0 10px;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+  }
+  nav.toc ol {
+    columns: 2;
+    column-gap: 32px;
+    margin: 0;
+    padding-left: 20px;
+  }
+  nav.toc a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--accent-light);
+  }
+  nav.toc a:hover { color: var(--accent-light); }
+  .group {
+    margin-bottom: 56px;
+    scroll-margin-top: 20px;
+  }
+  .group-header {
+    border-bottom: 2px solid var(--gold);
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+  }
+  .group-header h2 {
+    margin: 0 0 4px;
+    font-size: 1.7em;
+    color: var(--accent);
+    font-variant: small-caps;
+    letter-spacing: 0.5px;
+  }
+  .group-header .group-desc {
+    color: var(--muted);
+    font-style: italic;
+    font-size: 0.98em;
+  }
+  .items {
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }
+  .item {
+    background: var(--paper);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    overflow: hidden;
+    scroll-margin-top: 24px;
+  }
+  .item .imgs {
+    display: grid;
+    gap: 3px;
+    background: #eee6d2;
+    padding: 3px;
+    align-content: stretch;
+  }
+  .item .imgs.n1 { grid-template-columns: 1fr; }
+  .item .imgs.n2 { grid-template-columns: 1fr 1fr; }
+  .item .imgs.n3 { grid-template-columns: 1fr 1fr 1fr; }
+  .item .imgs.n4 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .item .imgs.n5,
+  .item .imgs.n6 { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+  .item .imgs a { display: block; overflow: hidden; min-height: 0; }
+  .item .imgs img {
+    width: 100%;
+    height: 100%;
+    min-height: 260px;
+    max-height: 440px;
+    object-fit: cover;
+    cursor: zoom-in;
+    background: #fff;
+    transition: transform 0.3s;
+    display: block;
+  }
+  .item .imgs.n4 img,
+  .item .imgs.n5 img,
+  .item .imgs.n6 img { min-height: 180px; max-height: 220px; }
+  .item .imgs img:hover { transform: scale(1.04); }
+  .item .body {
+    padding: 30px 34px 32px;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .item h3 {
+    margin: 0 0 6px;
+    font-size: 1.45em;
+    color: var(--ink);
+    line-height: 1.25;
+  }
+  .item .maker {
+    color: var(--accent);
+    font-size: 0.98em;
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+  .item .desc {
+    font-size: 1.02em;
+    color: #3a2f27;
+    margin: 0 0 20px;
+  }
+  .item .desc p { margin: 0 0 6px; }
+  .item .meta {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+    font-size: 0.92em;
+    padding-top: 16px;
+    border-top: 1px dashed var(--border);
+  }
+  .item .meta dt { color: var(--muted); font-variant: small-caps; letter-spacing: 0.5px; }
+  .item .meta dd { margin: 0; }
+  .item .value {
+    display: inline-block;
+    background: #fdf4e0;
+    color: #7a5a17;
+    border: 1px solid #e7d7a8;
+    padding: 4px 12px;
+    border-radius: 3px;
+    font-weight: bold;
+    font-size: 1.02em;
+  }
+  .item .research {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: #eef5e6;
+    border-left: 3px solid #6b8f3e;
+    font-size: 0.85em;
+    color: #3f5926;
+    font-style: italic;
+    line-height: 1.45;
+  }
+  .item .research .badge {
+    display: inline-block;
+    background: #6b8f3e;
+    color: #fff;
+    font-weight: bold;
+    font-style: normal;
+    font-variant: small-caps;
+    letter-spacing: 0.6px;
+    font-size: 0.88em;
+    padding: 1px 8px;
+    border-radius: 3px;
+    margin-right: 6px;
+    vertical-align: baseline;
+  }
+  /* Lightbox */
+  .lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.88);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    cursor: zoom-out;
+    padding: 20px;
+  }
+  .lightbox.active { display: flex; }
+  .lightbox img { max-width: 95vw; max-height: 92vh; object-fit: contain; box-shadow: 0 0 40px rgba(0,0,0,0.6); }
+  .lightbox .close { position: absolute; top: 14px; right: 24px; color: #fff; font-size: 2.4em; cursor: pointer; user-select: none; }
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.88em;
+    border-top: 1px solid var(--border);
+    margin-top: 40px;
+  }
+  .disclaimer {
+    background: #fdf4e0;
+    border: 1px solid #e7d7a8;
+    padding: 14px 18px;
+    margin: 16px 0 28px;
+    font-size: 0.9em;
+    color: #6a4a14;
+  }
+  @media (max-width: 900px) {
+    .item { grid-template-columns: 1fr; }
+    .item .imgs img { min-height: 220px; max-height: 340px; }
+    .item .body { padding: 24px 22px 26px; }
+  }
+  @media (max-width: 620px) {
+    header.hero h1 { font-size: 1.9em; }
+    nav.toc ol { columns: 1; }
+    .item h3 { font-size: 1.25em; }
+    .item .desc { font-size: 0.96em; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <h1>Omis Porzellansammlung</h1>
+  <div class="sub">Ein geführter Rundgang durch die Einzelstücke – mit kunsthistorischer Einordnung, Qualitätsurteil und Marktwert-Schätzung</div>
+</header>
+
+<div class="container">
+
+<div class="intro">
+  <p>Diese Sammlung erzählt eine sehr typische Geschichte deutscher Sammelkultur der zweiten Hälfte des 20.&nbsp;Jahrhunderts: liebevoll ausgewählte Einzelstücke aus den ersten Adressen der europäischen Porzellanherstellung – <em>Meissen</em>, <em>Fürstenberg</em>, <em>Höchst</em>, <em>Nymphenburg</em>, <em>Hutschenreuther</em>, <em>Rosenthal</em> – ergänzt um ungarisches <em>Herend</em>, dänisches <em>Royal Copenhagen</em>, niederländisches <em>Royal Delft</em> und ein paar liebenswerte Souvenirs und Volkskunststücke aus Reisen.</p>
+  <p>Jedes Stück wurde von Omi zuerst von vorne mit einem Zollstock als Größenreferenz fotografiert, dann von unten, um die Marke zu dokumentieren – ein kleiner, methodischer Werkstattbrauch, wie ihn auch Antiquare und Gutachter benutzen.</p>
+</div>
+
+<div class="disclaimer">
+  <strong>Hinweis zur Wertangabe:</strong> Die Schätzwerte sind <em>realistische Spannen für den Gebrauchtmarkt</em> (eBay/Auktion/Antiquariat) in gutem, unbeschädigtem Zustand. Sie sind nicht mit Neupreisen oder Versicherungswerten gleichzusetzen. Porzellan gehört zum wohl schwierigsten Sammelsegment: Angebot ist groß, Nachfrage bei Erben und jungen Haushalten klein – echte Gewinne erzielen fast nur Meisterstücke, frühe Marken oder sehr begehrte Designer-Serien.
+  <br><br>
+  Stücke mit einem <span style="display:inline-block;background:#6b8f3e;color:#fff;font-weight:bold;font-variant:small-caps;letter-spacing:0.6px;font-size:0.82em;padding:1px 8px;border-radius:3px;">&#10003; recherchiert</span>-Badge wurden zusätzlich mit aktuellen Vergleichspreisen aus Auktionshäusern (Dorotheum, 1stDibs, Barnebys), spezialisierten Händlern (DPH Trading, annodazumal, alteserien.de) und eBay-Listings im April&nbsp;2026 abgeglichen. Alle übrigen Werte sind fundierte Schätzungen auf Basis von Hersteller, Serie und Marktniveau – für die einfacheren Stücke (10&nbsp;–&nbsp;35&nbsp;€) lohnt der Rechercheaufwand nicht.
+</div>
+
+<nav class="toc">
+  <h2>Inhalt der Sammlung</h2>
+  <ol>
+    <li><a href="#g-kobalt">Kobaltblau mit Goldmalerei – deutsche Klassik</a></li>
+    <li><a href="#g-meissen">Meissen, Fürstenberg &amp; Höchst – die erste Liga</a></li>
+    <li><a href="#g-copenhagen">Royal Copenhagen – dänische Jubiläumsstücke</a></li>
+    <li><a href="#g-figuren">Figur &amp; Puppe</a></li>
+    <li><a href="#g-rosenthal">Rosenthal Studio-Linie – Björn Wiinblad &amp; Versace</a></li>
+    <li><a href="#g-herend">Herend – ungarische Kunst in Apponyi-Dekor</a></li>
+    <li><a href="#g-hutschenreuther">Hutschenreuther &amp; Edelstein – Bavaria-Manufakturen</a></li>
+    <li><a href="#g-kaiser">Kaiser, Kaffeeklatsch &amp; Gedenkstücke</a></li>
+    <li><a href="#g-fruit">Obst- und Blumenteller-Serien</a></li>
+    <li><a href="#g-xmas">Weihnachtsteller &amp; Sammelteller</a></li>
+    <li><a href="#g-delft">Delft und Holland – Blau-weiße Wandteller</a></li>
+    <li><a href="#g-folk">Volkskunst, Keramik &amp; Exotica</a></li>
+  </ol>
+</nav>
+
+<div id="gallery"></div>
+
+</div>
+
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <span class="close">&times;</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<footer>
+  Ein Rundgang zusammengestellt aus Omis eigenen Fotografien. · Einschätzungen sind unverbindliche Orientierungswerte.
+</footer>
+
+<script>
+// ============================================================
+//  Sammlung: 62 Einzelstücke, gruppiert
+//  Jedes Item hat: id, title, maker, desc (Geschichte/Qualität),
+//  estimate (Marktwert-Schätzung), images (Array von Dateinamen
+//  ohne "IMG_" und " Large.jpeg" – als Zahlenstrings)
+// ============================================================
+const groups = [
+  {
+    id: "g-kobalt",
+    title: "Kobaltblau mit Goldmalerei – deutsche Klassik",
+    desc: "Das typischste deutsche Porzellansegment der 1960er–80er Jahre: tiefblau glasiert (echt Kobalt, unter der Glasur gebrannt), mit handgemalter 22-karätiger Goldauflage. Unter Kennern etwas aus der Mode, auf dem Gebrauchtmarkt entsprechend erschwinglich – technisch aber durchaus anspruchsvoll.",
+    items: [
+      {
+        id: 1,
+        title: "Kleine Kobaltblau-Vase mit Goldröschen",
+        maker: "Schumann Arzberg / Creidlitz Bavaria · ca. 1960–1980",
+        desc: "Eine typische Bavaria-Kobalt­vase, ca. 12 cm hoch, mit balusterartigem Körper. Der weiße, leicht ausgezogene Hals bildet einen eleganten Kontrast zum tiefen Kobaltgrund. Das Blumen­motiv ist aufgemalt und handnachgearbeitet, der Goldrand poliert. Creidlitz (heute Coburg) war eine der großen Porzellan­fabriken in Oberfranken.",
+        estimate: "25 – 45 €",
+        images: ["0044","0045"]
+      },
+      {
+        id: 2,
+        title: "Kobalt-Baluster­vase mit Goldblumen",
+        maker: "Schmiedefeld Thüringen / Creidlitz Bavaria · 1960er Jahre",
+        desc: "Etwas größere, birnenförmige Vase aus derselben Tradition. Der Bodenstempel weist sie als Thüringer Kobalt­ware aus, handdekoriert in Creidlitz. Solche Stücke waren typische Geschenke zur silbernen Hochzeit oder Taufe.",
+        estimate: "25 – 45 €",
+        images: ["0046","0047"]
+      },
+      {
+        id: 3,
+        title: "Kobalt-Deckelurne mit Goldrosen",
+        maker: "Bareuther Waldsassen Bavaria – Echt Kobalt, 22 Karat Gold, Handarbeit · 1970er",
+        desc: "Das prunkvollste Stück dieser Gruppe: eine sechskantige Deckelvase mit üppiger Goldmalerei (Rosenzweige) auf tiefblauem Grund. Bareuther (gegründet 1866) gehörte zur oberfränkischen Elite und war für aufwändige Kobalt-Gold-Ware bekannt. Der Knauf und die Ränder sind mit Blattgold gefasst.",
+        estimate: "40 – 80 €",
+        images: ["0048","0049"]
+      }
+    ]
+  },
+
+  {
+    id: "g-meissen",
+    title: "Meissen, Fürstenberg & Höchst – die erste Liga",
+    desc: "Die wertvollsten Stücke der Sammlung: drei der ältesten und renommiertesten deutschen Porzellan­manufakturen. Meissen (seit 1710) war die erste in Europa überhaupt, Fürstenberg (1747) und Höchst (1746) folgten wenige Jahrzehnte später. Jedes dieser Häuser besitzt heute Museumsstatus.",
+    items: [
+      {
+        id: 4,
+        title: "Meissen-Prunk­teller mit goldenem Eichenlaub (durchbrochen)",
+        maker: "Meissen – Schwerter­marke, Modell 315 · 2. Hälfte 20. Jh.",
+        desc: "Ein feiner, rund durchbrochener (à-jour-geschnittener) Teller mit plastisch ausgeformten Eichenblättern, komplett in Gold staffiert. Die auf der Unterseite deutlich sichtbare Schwerter­marke ist das Markenzeichen von Meissen und eine der ältesten Schutz­marken der Welt (seit 1722). Die Form mit den reliefartigen Goldblättern ist eine aufwändige Handarbeit, erkennbar am feinen Goldausputz entlang der Adern.",
+        estimate: "220 – 400 €",
+        research: "Vergleich April 2026: vergleichbarer Meissen-Prunkteller mit Eichenlaub und Streublumen (20. Jh., Schwerter-Marke) aktuell <strong>€320</strong> bei annodazumal-antikschmuck.de. Meissner Durchbruchteller mit Goldstaffage liegen je nach Wahlqualität bei eBay und Auctionet zwischen €200 und €450; echte 1. Wahl deutlich darüber.",
+        images: ["0050","0051"]
+      },
+      {
+        id: 5,
+        title: "Fürstenberg Deckelvase mit handgemalten Rosen",
+        maker: "Fürstenberg Porzellan – F-Marke mit Krone, Modell 2274 · wohl 1960–1980",
+        desc: "Schlichte, weiße Deckelvase mit aufgemalten rosafarbenen Rosen und feinem Goldrand – eine Form, die Fürstenberg seit dem Klassizismus pflegt. Fürstenberg ist bis heute im Besitz des Landes Niedersachsen und fertigt im alten Schloss Fürstenberg. Die gerade, schnörkel­freie Linienführung ist typisch norddeutsch und verbindet Tradition mit zurückhaltender Modernität.",
+        estimate: "90 – 180 €",
+        research: "Vergleich April 2026: Fürstenberg-Deckelvasen mit der Krone-F-Marke (ab 1975) werden auf eBay.de in drei Preisstaffeln gehandelt: &lt;€161, €161–204, &gt;€204. Stücke mit aufwändiger Handmalerei und Goldrand liegen regelmäßig im oberen Segment.",
+        images: ["0052","0053"]
+      },
+      {
+        id: 23,
+        title: "Höchst Porzellan-Lampenvase mit Vergissmeinnicht",
+        maker: "Höchster Porzellan-Manufaktur – Radmarke · 20. Jh.",
+        desc: "Ein kleines Schmuckstück: die Form einer historischen Öllampe (mit Schirm), ausgeführt in weißem Porzellan mit zart gestreuten Vergissmeinnicht-Blüten (Streublümchen) und feinem Goldrand. Die Radmarke (Mainzer Rad) unter dem Boden identifiziert das Stück als Höchst – eine der drei ältesten deutschen Manufakturen. Höchst ist heute eine sehr kleine Manufaktur, ihre Stücke sind entsprechend gesucht.",
+        estimate: "150 – 280 €",
+        research: "Vergleich April 2026: Höchst ist die kleinste der drei Top-Manufakturen Deutschlands – eine Höchster Empire-Tischlampe erzielte bei PicClick.de <strong>€730</strong>. Kleinere Streublümchen-Stücke mit Radmarke liegen im mittleren bis hohen dreistelligen Bereich; bei VAN HAM werden Höchst-Stücke regelmäßig versteigert.",
+        images: ["0095","0096"]
+      }
+    ]
+  },
+
+  {
+    id: "g-copenhagen",
+    title: "Royal Copenhagen – dänische Jubiläumsstücke",
+    desc: "Zum 200-jährigen Bestehen 1975 gab Royal Copenhagen eine Serie von Gedenk-Teedosen heraus, die die historischen königlichen Förderinnen der Manufaktur zeigen. Dieses Paar ist Teil dieser Serie.",
+    items: [
+      {
+        id: 6,
+        title: "Teedose „Margrethe II.” (200-Jahr-Jubiläum)",
+        maker: "Royal Copenhagen · Modell 124/10 · 1. Mai 1975",
+        desc: "Rechteckige Teedose mit silhouettiertem Porträt von Königin Margrethe II. von Dänemark, umrahmt von goldenem Lorbeer. Auf der Seite das königliche Monogramm „M II R” und das Datum 1. Mai 1975 – der 200. Geburtstag der Manufaktur. Am Boden die drei berühmten blauen Wellenlinien (die dänischen Meerengen: Sund, Großer und Kleiner Belt).",
+        estimate: "50 – 95 €",
+        research: "Vergleich April 2026: Royal Copenhagen Teedose Margrethe II/Juliane Marie No. 12440 wird auf eBay und bei DPH Trading aktuell im Bereich €50–90 gehandelt; im kompletten 6er-Set der Jubiläumsserie sind die Einzelstücke deutlich höher bewertet.",
+        images: ["0054","0055","0056","0058"]
+      },
+      {
+        id: 7,
+        title: "Teedose „Juliane Marie”",
+        maker: "Royal Copenhagen · Serie 1975",
+        desc: "Das passende Gegenstück: Königin Juliane Marie (1729–1796), zweite Gemahlin Friedrichs V. und die eigentliche Gründerin der königlichen Patronage über die Manufaktur. Die Silhouette trägt charakteristisch hoch aufgetürmtes Rokoko-Haar. Die beiden Dosen gehören in ein Set von sechs; einzeln sind sie weniger wert als paarweise.",
+        estimate: "45 – 85 €",
+        research: "Gehört zum Paar mit der Margrethe-II-Dose (s.o.). Als Duo oder Teil eines kompletten 6er-Sets der 1975er-Jubiläumsedition deutlich wertvoller; einzeln im Bereich €45–85.",
+        images: ["0057"]
+      }
+    ]
+  },
+
+  {
+    id: "g-figuren",
+    title: "Figur & Puppe",
+    desc: "Zwei ganz unterschiedliche Skulpturen – eine europäische Porzellanfigur und eine japanische Volkspuppe im Glaskasten.",
+    items: [
+      {
+        id: 8,
+        title: "„Ringende Knaben” – Porzellan­figur",
+        maker: "Hutschenreuther (Kunstabteilung Selb) · Modell U 15 · Entwurf wohl Karl Tutter, 1930er-50er",
+        desc: "Eine der bekanntesten Weißporzellan-Skulpturen der Hutschenreuther Kunstabteilung: zwei ringende nackte Putten auf rechteckigem Sockel, voller Bewegung und Anatomie. Der Entwurf stammt aus dem Umfeld von Karl Tutter (1883–1969), der für Hutschenreuther und Lorenz-Hutschenreuther zahlreiche ähnliche Kinder- und Putten-Gruppen modellierte. Das präg­nante Geweih-Zeichen („antlers”) auf der Unterseite ist das Qualitäts­siegel der Hutschenreuther Kunstabteilung.",
+        estimate: "120 – 300 €",
+        research: "Vergleich April 2026: Figuren der Hutschenreuther Kunstabteilung Selb (Tutter, Werner, Vos) werden regelmäßig bei Auktionshaus Mehlis, Scheublein und über Barnebys versteigert – typische Zuschläge €100–400 für mittelgroße Putten-Figuren, Spitzenstücke deutlich darüber. „Ringende Knaben\” ist als Modell bekannt, aber nicht prominent genug für Premium-Preise.",
+        images: ["0059","0060","0061","0062","0063","0064"]
+      },
+      {
+        id: 9,
+        title: "Japanische Maiko-Puppe im Glaskasten",
+        maker: "Japanische Nihon-Ningyo · 2. Hälfte 20. Jh.",
+        desc: "Keine Porzellan-, sondern eine traditionelle japanische Figurenpuppe („Nihon Ningyo”) aus Holz, Gips und Stoff, mit seidenem Kimono-Obi und hoch gestecktem Haar. Die Darstellung zeigt eine Maiko (Geisha-Lehrling) aus Kyoto. Solche Puppen wurden und werden als feines Reise- oder Diplomatengeschenk gefertigt und stets in einem eigens angefertigten Ehren-Glaskasten („garasu-keisu”) ausgestellt. Der Kasten ist hier nahezu vollständig erhalten.",
+        estimate: "60 – 150 € (stark zustandsabhängig)",
+        images: ["0065","0066"]
+      }
+    ]
+  },
+
+  {
+    id: "g-rosenthal",
+    title: "Rosenthal Studio-Linie – Björn Wiinblad & Versace",
+    desc: "Die Rosenthal Studio-Linie ist seit den 1960er Jahren eine der wichtigsten Brücken zwischen bildender Kunst und Industrieporzellan. Der dänische Künstler <strong>Björn Wiinblad</strong> (1918–2006) war einer ihrer prägendsten Gestalter. Sein unverkennbarer, poetisch-fabelhafter Stil – orientalisch, rokokoartig, mit Harlekinen und Musikanten – ist in dieser Sammlung sehr präsent.",
+    items: [
+      {
+        id: 15,
+        title: "Kleines Ablageschälchen „Berlin” mit Goldsuada",
+        maker: "Rosenthal Studio-Linie Berlin · Design: H. Baumann / Björn Wiinblad",
+        desc: "Quadratische Ablage mit zentralem Mandala und filigraner Gold­zeichnung – reduziert, kalligrafisch, sehr typisch für die späte Wiinblad-Gestaltung. Die Form „Berlin” wurde in den 1970ern von Hans Theo Baumann entworfen, das Dekor von Wiinblad beigesteuert.",
+        estimate: "35 – 70 €",
+        images: ["0077","0078"]
+      },
+      {
+        id: 19,
+        title: "„Quatre Couleurs” Deckeldose (klein, rund)",
+        maker: "Rosenthal Studio-Linie · Björn Wiinblad · 1970er",
+        desc: "Kleine runde Deckeldose mit dem berühmten Wiinblad-Mandala in Gold. Die Reliefstruktur der weißen Form („Romanze”) kommt unter dem Gold besonders schön zur Geltung. Frische Sammlerware, die in Antiquitäten­kreisen wieder zunehmend geschätzt wird.",
+        estimate: "40 – 80 €",
+        images: ["0086","0087"]
+      },
+      {
+        id: 20,
+        title: "„Quatre Couleurs” Ablage-Tablett mit Rokoko-Dekor",
+        maker: "Rosenthal Studio-Linie · Björn Wiinblad · Modell 1584 T",
+        desc: "Rechteckiges, flaches Ablage-Tablett mit einem pretiösen, auf wenige Goldtöne reduzierten Ornamentalmuster aus dem „Quatre Couleurs”-Programm. Die handschriftliche Signatur „Bjørn Wiinblad” ist in grünem Unterglasur eingedruckt.",
+        estimate: "45 – 95 €",
+        images: ["0088","0089"]
+      },
+      {
+        id: 21,
+        title: "„Romanze” Deckeldose mit Vogel­käfig in Gold",
+        maker: "Rosenthal Studio-Linie · Björn Wiinblad · Form „Romanze”",
+        desc: "Zylindrische Dose mit Kuppeldeckel, in der charakteristischen Reliefstruktur der Serie „Romanze”, mit aufgetragenem Goldmotiv (Vogel im Käfig, Blumen) – eine von Wiinblads romantisch-verspielten Zeichnungen. Die Form wird bis heute gefertigt, das goldbemalte Modell stammt aus den 1970er Jahren.",
+        estimate: "50 – 110 €",
+        research: "Vergleich April 2026: Rosenthal Studio-Linie „Romanze\” Deckeldosen nach Wiinblad (15 cm, 14-Karat-Gold-Dekor) werden bei PicClick.de und eBay.de aktuell um <strong>€48–60</strong> gehandelt; goldbemalte Sondermotive wie Vogel-im-Käfig erzielen etwas mehr, sind aber nie Spitzenpreise.",
+        images: ["0090","0091","0092"]
+      },
+      {
+        id: 22,
+        title: "Kleine Schale „Holzmaser” / Studio-Linie",
+        maker: "Rosenthal Studio-Linie · 1970er",
+        desc: "Schlichte, runde Schale mit umlaufendem Goldfries, der eine Holzmaserung imitiert – sehr typisch für das skandinavisch beeinflusste Design­vokabular der Rosenthal Studio-Linie der 70er.",
+        estimate: "25 – 50 €",
+        images: ["0093","0094"]
+      },
+      {
+        id: 25,
+        title: "„Romanze” Schale mit Goldfriesen",
+        maker: "Rosenthal Studio-Linie · Björn Wiinblad",
+        desc: "Passend zur Dose oben: eine offene Schale der Serie „Romanze” mit handverziertem, weißem Reliefdekor und dezenter Goldstaffage auf den Rippen.",
+        estimate: "40 – 80 €",
+        images: ["0099","0100"]
+      },
+      {
+        id: 26,
+        title: "„Quatre Couleurs” Tablett (größer)",
+        maker: "Rosenthal Studio-Linie · Björn Wiinblad",
+        desc: "Größeres Tablett mit sechzehn kleinen, jeweils individuell ornamentierten Feldern in Brauntönen – eine der bekannteren Flächen­komposi­tionen aus dem „Quatre Couleurs”-Programm. Mid-Century Chic mit hohem Wiinblad-Wiedererkennungswert.",
+        estimate: "55 – 110 €",
+        images: ["0101","0102"]
+      },
+      {
+        id: 24,
+        title: "Sammelteller „Aladin und die Wunderlampe III”",
+        maker: "Rosenthal Studio-Linie · Björn Wiinblad · 100 Jahre Rosenthal-Jubiläum (1979/80)",
+        desc: "Ein farbkräftiger Wandteller aus Wiinblads Märchenserie, untertitelt „Aladin trifft den Zauberer”. Herausgegeben im Rosenthal-Sammelprogramm (unlimitierte Edition) zum 100-jährigen Jubiläum der Firma Rosenthal. Harlekine, Masken und orientalisch anmutende Ornamentik sind das Markenzeichen dieser Serie.",
+        estimate: "50 – 110 €",
+        images: ["0097","0098"]
+      },
+      {
+        id: 29,
+        title: "Künstlerteller „Die Sonne kommt näher” (limitiert)",
+        maker: "Rosenthal Studio-Linie Künstlerteller · limitierte Auflage 959/5000",
+        desc: "Ein weiß-goldener Künstlerteller mit abstrahierter Sonne und Künstler­signatur auf der Schauseite, rückseitig nummeriert 0959/5000. Die Rosenthal Künstlerteller-Edition (seit 1971) zählt zu den wichtigsten Künstler­editionen der deutschen Nachkriegskunst; zu den Teilnehmern gehörten Dalí, Vasarely, Wunderlich u.&nbsp;v.&nbsp;a.",
+        estimate: "40 – 120 €",
+        research: "Vergleich April 2026: Rosenthal Künstlerteller-Edition (Dalí, Wunderlich, Vasarely u.a.) wird auf alteserien.de und eBay.de breit gehandelt – Preisspanne €12–693, Mittelwert ca. <strong>€81</strong>. Unsignierte oder Teller von weniger prominenten Künstlern liegen im mittleren Bereich.",
+        images: ["0107","0108"]
+      },
+      {
+        id: 27,
+        title: "„Le Roi Soleil” – Teller",
+        maker: "Versace / Rosenthal · Kollektion „Le Roi Soleil” · seit 1994",
+        desc: "Ein kleiner Teller aus der Kollektion, die Rosenthal gemeinsam mit Gianni Versace entwickelte. „Le Roi Soleil” (der Sonnenkönig Louis XIV.) ist eines der ikonischen Dekore dieser Linie, mit Medusen-Kopf, Barockvoluten und typischen Versace-Bändern in Gold, Kobalt und Rot. Pristiner Zustand und komplette Versace-Boxen erhöhen den Preis deutlich.",
+        estimate: "60 – 150 €",
+        research: "Vergleich April 2026: Rosenthal-Versace „Le Roi Soleil\” Teller wurden bei Dorotheum Wien (Mai 2023) mit <strong>€140</strong> zugeschlagen (Größe 30,8 cm). Kleinere Teller oder Ablagen darunter; originale Versace-Box kann den Wert spürbar steigern.",
+        images: ["0103","0104"]
+      }
+    ]
+  },
+
+  {
+    id: "g-herend",
+    title: "Herend – ungarische Kunst im Apponyi-Dekor",
+    desc: "Herend (Westungarn, gegr. 1826) gilt als eine der letzten komplett handbemalten Porzellan­manufakturen Europas. Das „Apponyi”-Dekor (auch „Chinesischer Strauß”) wurde 1930 für Graf Albert Apponyi entwickelt und ist bis heute das Haus­dekor; es existiert in mindestens zehn Farbstellungen.",
+    items: [
+      {
+        id: 18,
+        title: "Apponyi-Rost / Orange – Untertassen-Schälchen (150-Jahr-Jubiläum)",
+        maker: "Herend Hungary · Handpainted · Jubiläumsmarke 1826–1976",
+        desc: "Ein kleines Schälchen im charakteristischen Herend-Korbflecht­relief, mit dem Apponyi-Dekor in Rostrot/Orange und Goldstaffierung. Die blaue Rückmarke trägt den Zusatz „150 Jahre” – dieses Stück stammt also genau aus dem Jubiläumsjahr 1976.",
+        estimate: "60 – 130 €",
+        research: "Vergleich April 2026: Herend Apponyi-Körbchen und Schälchen liegen auf eBay.de typisch bei €49–120; die Jubiläumsmarke 1826–1976 hebt den Sammlerwert moderat an. Handbemaltes Korbflecht-Relief ist ein Qualitätsmerkmal.",
+        images: ["0084","0085"]
+      },
+      {
+        id: 32,
+        title: "Apponyi-Grün – durchbrochener Henkelkorb",
+        maker: "Herend Hungary · Apponyi vert (grün)",
+        desc: "Ein formschöner, ovaler Henkelkorb mit durchbrochenem Wandgitter und vollständig handgemaltem Apponyi-Grün-Dekor. Die durchbrochene Arbeit ist eine Schwierigkeitsstufe höher als einfache flache Teller – sie verlangt einen zweiten, sehr präzisen Brand. Ein Schmuckstück der Sammlung.",
+        estimate: "180 – 380 €",
+        research: "Vergleich April 2026: durchbrochene Herend Apponyi-Grün-Körbe (Modellreihen 7380/7510 AV) werden auf porzellan-porcelain.de und eBay.at zwischen €120 und €250 gehandelt; große, aufwändig gearbeitete Henkelkörbe im oberen Bereich, Prunkstücke bei spezialisierten Händlern deutlich darüber.",
+        images: ["0146","0147"]
+      }
+    ]
+  },
+
+  {
+    id: "g-hutschenreuther",
+    title: "Hutschenreuther & Edelstein – Bavaria-Manufakturen",
+    desc: "Zwei der großen mittelfränkischen Porzellanhersteller der Nachkriegszeit, bekannt für saubere Weißware, Durchbruchränder und Blumenmalerei auf hohem Niveau.",
+    items: [
+      {
+        id: 16,
+        title: "Porzellan-Tischglocke mit Chinoiserie-Blume",
+        maker: "Hutschenreuther 1814 · Löwenmarke",
+        desc: "Eine klassische Tischglocke (Tea Bell) in glockenförmiger Form, weiß mit zentraler pink-roter Indischer-Blume (Chinoiserie) und Goldgravur. Solche Glocken wurden klassisch zum Rufen des Personals verwendet und sind heute beliebte Vitrinenstücke. Das Klöppel­werk (innenliegend) ist funktionsfähig erhalten.",
+        estimate: "25 – 55 €",
+        images: ["0079","0080"]
+      },
+      {
+        id: 33,
+        title: "Durchbrochener ovaler Blumen-Korb",
+        maker: "Hutschenreuther 1814 Germany",
+        desc: "Ein größerer, ovaler Zierkorb mit à-jour gearbeiteten (durchbrochenen) Rändern und aufwändig handbemalten Blumen­bouquets im Fond. Die Form erinnert an die Prunk-Jardinièren der Meissner Vorbilder. Solche Stücke waren typische Hochzeits­geschenke der 60er und 70er Jahre.",
+        estimate: "50 – 130 €",
+        research: "Vergleich April 2026: durchbrochene Hutschenreuther-Körbe mit handbemalten Blumenbouquets werden auf alteserien.de und eBay.de meist im Bereich €50–150 gehandelt; nur Prunk-Stücke mit vollem Golddekor darüber.",
+        images: ["0148","0149"]
+      },
+      {
+        id: 10,
+        title: "Quadratische Kuchen­platte mit Deutscher Blume",
+        maker: "Edelstein Bavaria · Modell 20735 · Handarbeit",
+        desc: "Feine, quadratische Kuchen- bzw. Anbiet­platte mit geriefeltem Rand, Goldmäander und aufgemalten Blumen­bouquets im Meissner Stil der „Deutschen Blume”. Das Werk Edelstein in Küps (Oberfranken) war auf feine Kaffeeservice spezialisiert und lieferte hohe handbemalte Qualität.",
+        estimate: "30 – 60 €",
+        images: ["0067","0068"]
+      },
+      {
+        id: 17,
+        title: "Ovale Jardinière mit Goldvoluten",
+        maker: "Edelstein Bavaria · Modell 20735 · Handarbeit",
+        desc: "Große, ovale Jardinière (Tafelaufsatz) mit zwei hochgeschwungenen Volutenhenkeln und reichem Goldrocaillen-Dekor – typisches gehobenes Tafelstück der 1950er bis 70er Jahre. Technisch durchaus gelungen, aber stilistisch heute schwer zu vermitteln, weil solche Prunk­stücke kaum noch zum Einsatz kommen.",
+        estimate: "40 – 90 €",
+        images: ["0081","0082","0083"]
+      }
+    ]
+  },
+
+  {
+    id: "g-kaiser",
+    title: "Kaiser, Kaffeeklatsch & Gedenkstücke",
+    desc: "Kleine, charmante Einzelstücke – Deckeldosen, Gedenk-Ablagen, Designer-Accessoires der 1970er–2000er.",
+    items: [
+      {
+        id: 11,
+        title: "Kaiser „Duchesse” – runde Deckeldose",
+        maker: "Kaiser Porzellan Germany · Dekor Duchesse",
+        desc: "Flache, runde Dose mit orientalisierendem Blumen- und Schmetter­lingsdekor und Goldrändern. Die Kaiser-Duchesse-Linie war in den 80ern eines der beliebtesten Geschenkartikel im gehobenen Porzellan­segment.",
+        estimate: "15 – 35 €",
+        images: ["0069","0070"]
+      },
+      {
+        id: 12,
+        title: "Kaiser „Duchesse” – ei­förmige Deckeldose",
+        maker: "Kaiser Germany · Dekor Duchesse, Modell 76",
+        desc: "Die ei­förmige Variante derselben Serie, mit zusätzlich blau-goldenem Ornament­band um die Mitte. Ausgesprochen feine Form­gebung, typische 1980er-Geschenkware.",
+        estimate: "20 – 40 €",
+        images: ["0071","0072"]
+      },
+      {
+        id: 13,
+        title: "Gedenkschälchen „Queen Elizabeth the Queen Mother – 100 Years”",
+        maker: "The Royal Collection, Fine Bone China, Made in England · 2000",
+        desc: "Ein offizielles, vom Royal Collection Trust herausgegebenes Gedenk­schälchen zum 100. Geburtstag der Queen Mum (Queen Elizabeth The Queen Mother, 1900–2002, Mutter von Elizabeth II.). Das Design zeigt „100 Years” in einem Blumen- und Kronen­ornament. Offizielle Royal-Collection-Ware hat bei Erinnerungsfans einen kleinen, aber stabilen Markt.",
+        estimate: "15 – 35 €",
+        images: ["0073","0074"]
+      },
+      {
+        id: 14,
+        title: "Paloma Picasso „Tokio” – quadratisches Ablage­schälchen",
+        maker: "Villeroy & Boch Germany · Design Paloma Picasso, Serie „Tokio”",
+        desc: "Ein kleines, quadratisches Ablage- bzw. Aschenschälchen der „Tokio”-Kollektion, die Paloma Picasso (Tochter des Malers) in den 1990ern für Villeroy & Boch entwarf. Das zentrale Medaillon zeigt ein stilisiertes Paisley-Ornament in Rot und Gold auf grünem Grund – sehr kräftig und postmodern. Heute wieder gefragt.",
+        estimate: "20 – 45 €",
+        images: ["0075","0076"]
+      }
+    ]
+  },
+
+  {
+    id: "g-fruit",
+    title: "Obst- und Blumenteller-Serien",
+    desc: "Klassische Dessertteller-Serien der 1960er bis 80er, meist in Sets zu sechs. Hier fehlen leider einzelne Teile – die verbliebenen lassen sich aber gut als dekorative Wandteller nutzen.",
+    items: [
+      {
+        id: 34,
+        title: "„Mohnblüten”-Teller mit Goldmäander",
+        maker: "Winterling Marktleuthen Bavaria · 1970er",
+        desc: "Ein Wandteller mit großem, naturalistischem Mohnblumen-Motiv und griechischem Gold­mäander am Rand. Winterling (Marktleuthen in Oberfranken) gehörte zu den großen Gebrauchs­porzellan­herstellern der Nachkriegszeit.",
+        estimate: "15 – 35 €",
+        images: ["0150","0151"]
+      },
+      {
+        id: 35,
+        title: "„Wild­blumen”-Teller mit Goldmäander",
+        maker: "Bareuther Waldsassen Bavaria · 1970er",
+        desc: "Das Pendant im selben Größenformat: ein Wildblumen-Strauß, ebenfalls mit breitem Gold­mäander­rand. Bareuther und Winterling kooperierten in den 70ern eng; viele Formen sind nahezu austauschbar.",
+        estimate: "15 – 35 €",
+        images: ["0152","0153"]
+      },
+      {
+        id: 36,
+        title: "Dessertteller „Birne”",
+        maker: "K&A Krautheim Selb Bavaria · Set „Früchte”",
+        desc: "Aus einer klassischen Sechser-Serie handmalerischer Obst­teller. Kurt Alboth Krautheim (K&A) in Selb war ein mittelständisches Dekor-Werk, das hauptsächlich Meisner und Rosenthaler Weißware verfeinerte.",
+        estimate: "10 – 25 €",
+        images: ["0154","0155"]
+      },
+      {
+        id: 37,
+        title: "Dessertteller „Pfirsich & Pflaume”",
+        maker: "K&A Krautheim Selb Bavaria",
+        desc: "Zweites Stück derselben Serie mit einer anderen Frucht­komposition. Einzelteller solcher Serien lassen sich hübsch als Wandgruppe hängen.",
+        estimate: "10 – 25 €",
+        images: ["0156","0157"]
+      },
+      {
+        id: 38,
+        title: "Dessertteller „Mirabellen & weiße Trauben”",
+        maker: "K&A Krautheim Selb Bavaria",
+        desc: "Drittes Stück der Serie. Bestechend ist die präzise Schatten­gebung – solche Teller wurden oft in Dekorwerkstätten von ausgebildeten Blumenmalern nachbearbeitet.",
+        estimate: "10 – 25 €",
+        images: ["0158","0159"]
+      },
+      {
+        id: 39,
+        title: "Dessertteller „Blaue Trauben”",
+        maker: "K&A Krautheim Selb Bavaria",
+        desc: "Viertes Stück der Serie. Die Komposition mit Trauben und Blätter­werk ist ein Klassiker der europäischen Stillleben­malerei.",
+        estimate: "10 – 25 €",
+        images: ["0161","0162"]
+      },
+      {
+        id: 40,
+        title: "Dessertteller „Apfel & Brombeeren”",
+        maker: "K&A Krautheim Selb Bavaria",
+        desc: "Fünftes Stück der Serie. Die enge Farbharmonie zwischen dem grünen Apfel und den tiefvioletten Brombeeren ist besonders gelungen.",
+        estimate: "10 – 25 €",
+        images: ["0163","0164"]
+      },
+      {
+        id: 41,
+        title: "Großer Obst-Komposition­teller (Trauben, Pfirsich, Granatapfel)",
+        maker: "Rosenthal Selb-Bavaria",
+        desc: "Ein größerer, ausgestellter Wandteller mit einem Stillleben aus Trauben, Pfirsich, Pflaume und Granatapfel auf zurückhaltendem Fond – klassische Rosenthaler Qualität der 50er/60er Jahre.",
+        estimate: "25 – 55 €",
+        images: ["0165","0166"]
+      },
+      {
+        id: 42,
+        title: "Obstteller „Trauben & Birne”",
+        maker: "Rosenthal Selb-Bavaria",
+        desc: "Pendant zum großen Rosenthaler Obstteller. Die Rosenthaler Obst­service der 50er/60er Jahre sind bei Sammlern durchaus gefragt, wenn auch das Preis­niveau niedrig ist.",
+        estimate: "20 – 45 €",
+        images: ["0167","0168"]
+      }
+    ]
+  },
+
+  {
+    id: "g-xmas",
+    title: "Weihnachts- & Sammelteller",
+    desc: "Gedenk- und Weihnachtsteller sind ein eigenes Sammelgebiet, das in den 1970ern seine Hochphase erlebte – und heute aufgrund der enormen Stückzahlen leider fast wertlos ist. Die beiden hier sind kunsthistorisch aber interessant.",
+    items: [
+      {
+        id: 43,
+        title: "Weihnachtsteller 1975 – „Weihnachten in Dortmund”",
+        maker: "Berlin Design · Begrenzte Auflage · Made in West Germany",
+        desc: "Winterlich-barocke Szene mit Kirche und Pferde­gespann im Schnee. Berlin Design (Marke der KPM-Umgebung) brachte jährlich seit 1969 einen Weihnachts­teller heraus. Der Jahrgang 1975 war der Stadt Dortmund gewidmet.",
+        estimate: "10 – 25 €",
+        images: ["0173","0174"]
+      },
+      {
+        id: 44,
+        title: "Weihnachtsteller 1977 – „Geburt Christi” (G. Wunderlich)",
+        maker: "K&A Krautheim · Entwurf Günther Wunderlich · 1. Auflage 2500 Stück",
+        desc: "Krautheim ließ seine Weihnachts­teller von Künstlern entwerfen – dieser hier vom Leipziger Grafiker und Illustrator <em>Günther Wunderlich</em>, mit einem modernen, reduzierten Nativitäts­motiv. Auflage 2500 Stück ist sammler­freundlich klein.",
+        estimate: "15 – 35 €",
+        images: ["0175","0176"]
+      },
+      {
+        id: 28,
+        title: "Noritake „Roter Fuji” Wand­teller",
+        maker: "Noritake Japan · 2. Hälfte 20. Jh.",
+        desc: "Der Fuji als „Aka-Fuji” (Roter Fuji) ist eines der bekanntesten Motive der japanischen Druckgrafik (Hokusai). Dieser große, tiefrot glasierte Teller mit goldgrundigem Himmel ist ein Noritake-Wandteller hoher Qualität – kaum plastisch, aber mit einem wunderbar atmosphärischen Farbverlauf.",
+        estimate: "40 – 100 €",
+        research: "Vergleich April 2026: dekorative Noritake-Wandteller mit japanischen Sammlermotiven liegen auf eBay.de und alteserien.de im Bereich €30–80; Fuji als ikonisches Sujet (Hokusai-Vorbild) erzielt leicht höhere Zuschläge im oberen Bereich.",
+        images: ["0105","0106"]
+      }
+    ]
+  },
+
+  {
+    id: "g-delft",
+    title: "Delft und Holland – Blau-weiße Wandteller",
+    desc: "Ein eigenes Kapitel: die hollän­dische Delft- und Delfts-Blauw-Sammlung. Wichtig ist hier die Unterscheidung zwischen <strong>De Porceleyne Fles</strong> (Royal Delft, einzige ununterbrochene historische Fabrik, seit 1653, hohe Sammler­preise) und den deutlich günstigeren Marken <em>Royal Goedewaagen</em>, <em>Boch</em>, <em>Regout Maastricht</em> und insbesondere dem <em>„RAAM”-Windmühlenzeichen</em>, das einen kollektiven Markennamen vieler kleinerer Manufakturen des 20.&nbsp;Jh. darstellt.",
+    items: [
+      {
+        id: 45,
+        title: "Royal Delft – polychromer Blumenteller (Pijnacker)",
+        maker: "De Porceleyne Fles „Pijnacker” · signiert P.60",
+        desc: "Königlich Delft, polychrome Variante – seltener als das klassische Blau-weiß. Pijnacker-Delft (benannt nach einem frühen Malstil des 17. Jh.) kombiniert tiefes Kobaltblau mit Eisenrot und Gold. Dieser Wandteller ist signiert und markiert mit der DPF-Marke.",
+        estimate: "150 – 350 €",
+        research: "Vergleich April 2026: 1stDibs führt Royal-Delft-Pijnacker-Wandteller in sehr weiter Spanne ($135 bis $3.550), DPF-Spezialist bluedelft.com listet Pijnacker als „most collectible\”-Serie. Produktion 2008 eingestellt (reines Gold, teurer Nachbrand) – Sammlerwert steigt seitdem stetig.",
+        images: ["0177","0178"]
+      },
+      {
+        id: 46,
+        title: "Royal Delft – Polychromer „Vogel­paradies”-Teller",
+        maker: "De Porceleyne Fles · Pijnacker · Modell P003",
+        desc: "Aus derselben Werkstatt: ein zentraler Paradiesvogel mit Schmetter­lingen, klassisches chinesisches Vorbildmotiv. Royal Delft ist die einzige Delfter Manufaktur, die ununter­brochen seit dem 17.&nbsp;Jahrhundert besteht, und genießt in den Niederlanden den Status eines nationalen Kulturguts.",
+        estimate: "150 – 350 €",
+        research: "Vergleich April 2026: Royal Delft Pijnacker mit Paradiesvogel- und Kangxi-Motiven wird bei dutchdelight.org und auf Etsy als Premium-Ware geführt; kleine Pijnacker-Teller ca. €150–300, große oder signierte Stücke darüber.",
+        images: ["0179","0180"]
+      },
+      {
+        id: 47,
+        title: "Royal Delft – Dritter polychromer Pijnacker-Teller",
+        maker: "De Porceleyne Fles · P.070",
+        desc: "Dritter Teller dieser hochwertigen Gruppe. Zusammen als Set hängend wirken sie besonders repräsentativ.",
+        estimate: "150 – 350 €",
+        research: "Als Trio gehängt liegt der Sammlerwert oberhalb der Summe der Einzelteller – Pijnacker-Ensembles sind international konstant gefragt und werden von Händlern wie bluedelft.com und dutchartpottery.com regelmäßig vermittelt.",
+        images: ["0181","0182"]
+      },
+      {
+        id: 48,
+        title: "Großer Delfts-Boch Char­ger „Ernte­wagen”",
+        maker: "Boch Frères „Delfts” · Chambre Hollande",
+        desc: "Ein groß­formatiger, flacher Charger aus der belgischen Boch-Frères Keramik, die in den 1920/30er Jahren niederländische Delft-Motive in Serie produzierte. Das Motiv zeigt einen Erntewagen mit Bauern, im breiten Fries­rand mit Tulpen und Vögeln. Diese Boch-„Delfts” sind keine echten Delft-Stücke, technisch aber sehr sauber gearbeitet.",
+        estimate: "60 – 140 €",
+        images: ["0189","0190"]
+      },
+      {
+        id: 49,
+        title: "Regout Maastricht „Delfts Blauw” Char­ger",
+        maker: "Petrus Regout / Maastricht · Holland",
+        desc: "Großer Wand­charger mit hollän­discher Landschafts­szene – Windmühle, Segelboot, Wasser. Regout (Maastricht) war im 19./20. Jh. eine der größten Steingut­fabriken der Niederlande und spezialisierte sich ab 1900 auf Delft-Imitationen für den Export.",
+        estimate: "40 – 100 €",
+        images: ["0191","0192"]
+      },
+      {
+        id: 50,
+        title: "„Blau-Delft” Wandteller mit Paradies­vogel",
+        maker: "Delfts Blauw RAAM · Handgemalt · Holland",
+        desc: "Klassischer Delfts-Blauw-Wandteller mit zentralem Paradies­vogel. Die Marke RAAM („Windmühle”) wurde von mehreren niederländischen Werkstätten im 20.&nbsp;Jh. gemeinsam benutzt – es handelt sich um solide Hand­malerei, aber <em>keine</em> echte De Porceleyne Fles-Qualität.",
+        estimate: "15 – 35 €",
+        images: ["0193","0194"]
+      },
+      {
+        id: 51,
+        title: "Delfts Blauw RAAM – Blumenteller",
+        maker: "Original Delfts Blauw RAAM · handgemalt",
+        desc: "Runder Wandteller mit zentralem Blumen­strauß und breit­em ornamen­tierten Rand. Typische niederländische Touristen­ware der 1960/70er, aber dennoch handbemalt und von ordentlicher Qualität.",
+        estimate: "12 – 30 €",
+        images: ["0195","0196"]
+      },
+      {
+        id: 52,
+        title: "Delfts Blauw RAAM – floraler Wandteller (2)",
+        maker: "Original Delfts Blauw RAAM · handgemalt",
+        desc: "Ein zweites, etwas kleineres Stück aus derselben Gruppe, ebenfalls mit Wind­mühlenzeichen signiert.",
+        estimate: "12 – 30 €",
+        images: ["0197","0198"]
+      },
+      {
+        id: 53,
+        title: "Delfts-Blauw Wandteller mit Blumenbouquet",
+        maker: "Delfts-Manufaktur · 20. Jh.",
+        desc: "Weiteres Beispiel eines Delfts-Blauw Wand­tellers mit Blumendekor im Fond – gute Dekorativität, moderater Sammlerwert.",
+        estimate: "12 – 30 €",
+        images: ["0199"]
+      },
+      {
+        id: 54,
+        title: "Royal Delft „De Porceleyne Fles” – Scalloped Teller (1841)",
+        maker: "De Porceleyne Fles · Delft Holland · Datierung 1841 im Rückstempel",
+        desc: "Ein gezackter, runder DPF-Teller mit zentraler Blüte und breitem Rand­dekor – die Datierung „1841” im Rückstempel ist der Grün­dungs­hinweis, nicht das Produktions­datum (diese Form wurde im späten 20.&nbsp;Jh. produziert, aber von der originalen Fabrik). Echter Royal Delft.",
+        estimate: "80 – 170 €",
+        research: "Vergleich April 2026: klassisch blau-weiße Royal-Delft-Teller des späten 20. Jh. (DPF-Marke + Datierung 1841) werden bei bluedelft.com und auf 1stDibs typisch zwischen €80 und €180 angeboten; seltene Formen darüber.",
+        images: ["0200","0201"]
+      },
+      {
+        id: 55,
+        title: "Royal Delft – Teller „Segelboot”",
+        maker: "De Porceleyne Fles · Delft Holland",
+        desc: "Runder DPF-Teller mit einem holländischen Segelboot­motiv auf Meer, im breiten blauen Fries­rand. Echte Royal-Delft-Ware, erkennbar am typischen DPF-Monogramm.",
+        estimate: "70 – 150 €",
+        research: "Blau-weiße DPF-Teller mit hollän­discher Landschaft haben einen stabilen, aber moderaten Markt – typisch €70–160 bei bluedelft.com und über eBay. Der Motivtyp ist häufiger als die polychromen Pijnacker-Stücke, deshalb preislich darunter.",
+        images: ["0202","0203"]
+      },
+      {
+        id: 56,
+        title: "Royal Goede­waagen „Blue Delft” Wandteller",
+        maker: "Royal Goedewaagen · Holland · Handwork",
+        desc: "Royal Goedewaagen (1779 gegründet) war neben DPF die zweite historische niederländische Manufaktur, die Delfts-Blauw-Ware fertigte; 1985 fusioniert. Das Stück ist ein gutes Beispiel ihrer dichten Blumen­dekore.",
+        estimate: "35 – 80 €",
+        images: ["0204","0205"]
+      },
+      {
+        id: 57,
+        title: "Delfts Blauw RAAM – „L-Vogel”",
+        maker: "Original Delfts Blauw RAAM · handgemalt",
+        desc: "Nochmal ein RAAM-Teller, dieses Mal mit Paradiesvogel unter einem Blumen­baum. Das Motiv stammt ursprünglich aus chinesischen Kangxi-Vorbildern, die im 17. Jh. nach Delft importiert und dort nachempfunden wurden.",
+        estimate: "12 – 30 €",
+        images: ["0206","0207"]
+      }
+    ]
+  },
+
+  {
+    id: "g-folk",
+    title: "Volkskunst, Keramik & Exotica",
+    desc: "Nicht-Porzellan-Stücke, die trotzdem zur Sammlung gehören: traditionelle Bauernkeramik, Kupfertiefprägung, chinesische Exporte.",
+    items: [
+      {
+        id: 30,
+        title: "Pfauen-Wandteller aus geprägtem Kupfer",
+        maker: "Kupfer­arbeit, wohl Mitteleuropa · 1960er/70er",
+        desc: "Kein Porzellan, sondern ein geprägtes, polychrom bemaltes Kupfer­relief: zwei Pfauen in Grün- und Türkistönen. Typische Deko der 60er Jahre, wie sie oft in mittelfränkischen und bayerischen Wohnzimmern hing. Die Oxidations­patina auf der Rückseite ist authentisch.",
+        estimate: "10 – 25 €",
+        images: ["0142","0143"]
+      },
+      {
+        id: 31,
+        title: "Chinesische Blau-weiß Deckelvase",
+        maker: "China · späte Republic Period bis Export-Ware 2. Hälfte 20. Jh.",
+        desc: "Bauchige Deckelvase mit umlaufendem Vogel- und Blumen­dekor in Kobalt­blau auf weißem Grund. Die Unterseite trägt ein traditionelles rotes Siegel­zeichen – solche Stücke sind meistens Export­ware des späten 20.&nbsp;Jh. (nicht antiquarisch), aber von ordentlicher Handarbeit.",
+        estimate: "30 – 70 €",
+        images: ["0144","0145"]
+      },
+      {
+        id: 58,
+        title: "Schneider Marburg – Irdenware-Schale (dunkelgrün mit Blumen)",
+        maker: "Schneider Marburg seit 1899 · Handgearbeitet",
+        desc: "Schneider Marburg (Hessen, seit 1899) fertigt im Stil hessischer Hafnerkeramik dunkel engobierte Schüsseln mit Blüten- und Ranken­malerei. Die Keramik ist bleiglasiert, drehscheiben­gefertigt, innen dunkelgrün mit typischem Spritz- und Pinsel­dekor.",
+        estimate: "20 – 45 €",
+        images: ["0208","0209"]
+      },
+      {
+        id: 59,
+        title: "Schneider Marburg – Zweite Schale",
+        maker: "Schneider Marburg · Handgearbeitet",
+        desc: "Zweite Variante aus derselben Werkstatt, mit zusätzlicher zentraler Spirale und feineren Rand­zeichen. Das Paar wirkt als Ensemble besonders gut.",
+        estimate: "20 – 45 €",
+        images: ["0210","0211"]
+      },
+      {
+        id: 60,
+        title: "Knauf Gipsplatten­werk Weißen­bach – Volkskunst-Teller",
+        maker: "Knauf u. Co · Weißenbach, Österreich · Studio-Keramik",
+        desc: "Kleiner Teller mit alpenländischer Bauern­malerei: Tulpe und Blume im Zentrum, Kreis-Rand in Rot-Blau. Die Rückseite trägt interessanterweise eine Marke von „Knauf u. Co Gipsplattenwerk” (Weißen­bach, Österreich) – wohl eine eigene Studio­keramik-Produktion. Ungewöhnliches Zeugnis firmeneigener Kunst­keramik.",
+        estimate: "10 – 25 €",
+        images: ["0212","0213"]
+      },
+      {
+        id: 61,
+        title: "Crespo – kleine Majolika-Schale",
+        maker: "Crespo · wohl Spanien/Portugal",
+        desc: "Kleine runde Schale mit Kobaltblau-Strahlen und stilisierten roten Beeren auf weißem Grund – klassische iberische Majolika­tradition. Handsigniert „Crespo 20”. Crespo ist wahrscheinlich der Malername bzw. eine kleine Werkstatt in Spanien oder Portugal.",
+        estimate: "10 – 25 €",
+        images: ["0214","0215"]
+      }
+    ]
+  }
+];
+
+// Render
+function renderGallery() {
+  const root = document.getElementById("gallery");
+  groups.forEach(g => {
+    const section = document.createElement("section");
+    section.className = "group";
+    section.id = g.id;
+    section.innerHTML = `
+      <div class="group-header">
+        <h2>${g.title}</h2>
+        <div class="group-desc">${g.desc}</div>
+      </div>
+      <div class="items"></div>
+    `;
+    const itemsDiv = section.querySelector(".items");
+    g.items.forEach(it => {
+      const count = Math.min(it.images.length, 6);
+      let imgsHtml = `<div class="imgs n${count}">`;
+      it.images.slice(0, 6).forEach(im => {
+        imgsHtml += `<a onclick="openLightbox('JPEG/IMG_${im} Large.jpeg'); return false;">
+          <img src="thumbs/IMG_${im}.jpg" alt="${it.title}" loading="lazy">
+        </a>`;
+      });
+      imgsHtml += `</div>`;
+      const card = document.createElement("div");
+      card.className = "item";
+      card.innerHTML = `
+        ${imgsHtml}
+        <div class="body">
+          <h3>${it.title}</h3>
+          <div class="maker">${it.maker}</div>
+          <div class="desc">${it.desc}</div>
+          <dl class="meta">
+            <dt>Marktwert</dt><dd><span class="value">${it.estimate}</span></dd>
+          </dl>
+          ${it.research ? `<div class="research"><span class="badge">\u2713 recherchiert</span>${it.research}</div>` : ""}
+        </div>
+      `;
+      itemsDiv.appendChild(card);
+    });
+    root.appendChild(section);
+  });
+}
+function openLightbox(src) {
+  const lb = document.getElementById("lightbox");
+  const img = document.getElementById("lightbox-img");
+  img.src = src;
+  lb.classList.add("active");
+}
+function closeLightbox(e) {
+  if (e && e.target && e.target.tagName === "IMG" && e.target.id !== "lightbox-img") return;
+  document.getElementById("lightbox").classList.remove("active");
+}
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeLightbox(); });
+renderGallery();
+</script>
+</body>
+</html>
